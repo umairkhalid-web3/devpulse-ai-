@@ -14,10 +14,8 @@ if not api_key:
     st.error("⚠️ GEMINI_API_KEY not found. Please add it in Streamlit Secrets.")
     st.stop()
 
-if api_key.startswith("AQ."):
-    client = genai.Client(vertexai=True, api_key=api_key)
-else:
-    client = genai.Client(api_key=api_key)
+client = genai.Client(vertexai=True, api_key=api_key)
+
 
 mode = st.selectbox(
     "Select Workflow:",
